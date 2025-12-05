@@ -1,316 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UIP — Artha Documents</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIP — Artha Documents</title>
 
-<style>
-  :root {
-    --gold1:#fde68a;
-    --gold2:#facc15;
+  <style>
+    :root {
+      --gold1:#fde68a; --gold2:#facc15; --accent:#5b3a00;
 
-    --gray-50:#f9fafb;
-    --gray-100:#f3f4f6;
-    --gray-200:#e5e7eb;
-    --gray-300:#d1d5db;
-    --gray-400:#9ca3af;
-    --gray-500:#6b7280;
-    --gray-600:#4b5563;
-    --gray-700:#374151;
-    --gray-800:#1f2937;
-    --gray-900:#111827;
+      --gray-50:#f9fafb; --gray-100:#f3f4f6;
+      --gray-200:#e5e7eb; --gray-300:#d1d5db;
+      --gray-500:#6b7280; --gray-700:#374151;
+      --gray-800:#1f2937;
 
-    --shadow-card:0 22px 46px rgba(0,0,0,0.08);
-    --radius-card:22px;
-  }
+      --radius:22px;
+      --shadow:0 22px 46px rgba(0,0,0,0.08);
+    }
 
-  body {
-    margin:0;
-    font-family:system-ui, sans-serif;
-    background:radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
-    display:flex;
-  }
+    body {
+      margin:0;
+      font-family:system-ui,sans-serif;
+      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#fff);
+      display:flex;
+    }
 
-  /* SIDEBAR */
-  .sidebar {
-    width:240px;
-    height:100vh;
-    background:#fff;
-    border-right:1px solid #eee;
-    padding:34px 20px;
-    position:fixed;
-    top:0;
-    left:0;
-  }
+    /* SIDEBAR */
+    .sidebar {
+      width:240px;height:100vh;background:#fff;
+      border-right:1px solid #eee;padding:34px 20px;
+      position:fixed;top:0;left:0;
+    }
 
-  .menu-link {
-    display:block;
-    padding:10px 16px;
-    margin:6px 0;
-    border-radius:999px;
-    text-decoration:none;
-    color:#444;
-    font-size:15px;
-    transition:0.2s ease;
-  }
-  .menu-link:hover {
-    background:#f5f5f5;
-    padding-left:22px;
-  }
-  .menu-link.active {
-    background:linear-gradient(to bottom, var(--gold1), var(--gold2));
-    font-weight:700;
-    color:#5b3a00;
-    box-shadow:0 10px 20px rgba(250,204,21,0.35);
-  }
+    .menu-link {
+      display:block;margin:6px 0;padding:10px 16px;
+      text-decoration:none;border-radius:999px;
+      font-size:15px;color:#444;transition:.2s;
+    }
 
-  /* MAIN */
-  .main {
-    margin-left:260px;
-    padding:50px 60px 80px;
-    width:100%;
-  }
+    .menu-link:hover {background:#f5f5f5;padding-left:22px;}
+    .menu-link.active {
+      background:linear-gradient(to bottom,var(--gold1),var(--gold2));
+      color:var(--accent);font-weight:700;
+      box-shadow:0 10px 20px rgba(250,204,21,.35);
+    }
 
-  .page-title {
-    font-size:26px;
-    font-weight:700;
-    margin-bottom:8px;
-    color:var(--gray-900);
-  }
+    /* MAIN */
+    .main {
+      margin-left:260px;padding:50px 60px 80px;width:100%;
+    }
 
-  .breadcrumb {
-    font-size:14px;
-    color:var(--gray-500);
-    margin-bottom:26px;
-  }
+    .page-title {
+      font-size:26px;font-weight:700;margin-bottom:8px;
+      color:var(--gray-800);
+    }
 
-  /* CARD */
-  .card {
-    background:#fff;
-    border-radius:var(--radius-card);
-    padding:26px 30px 32px;
-    box-shadow:var(--shadow-card);
-    border:1px solid #f0f0f0;
-    margin-bottom:28px;
-  }
+    .breadcrumb {
+      margin-bottom:30px;font-size:14px;color:var(--gray-500);
+    }
 
-  .card-title {
-    font-size:17px;
-    font-weight:600;
-    margin-bottom:12px;
-    color:var(--gray-800);
-  }
+    .card {
+      background:#fff;padding:26px 32px;
+      border-radius:var(--radius);border:1px solid #f0f0f0;
+      box-shadow:var(--shadow);margin-bottom:20px;
+    }
 
-  .card-sub {
-    font-size:13px;
-    color:var(--gray-500);
-    margin-bottom:18px;
-  }
+    .doc-title {
+      font-size:16px;font-weight:700;margin-bottom:6px;
+      color:var(--gray-700);
+    }
 
-  /* TABLE */
-  table {
-    width:100%;
-    border-spacing:0;
-    font-size:14px;
-  }
-  thead th {
-    padding:12px 10px;
-    background:var(--gray-100);
-    border-bottom:1px solid var(--gray-200);
-    color:var(--gray-600);
-    text-transform:uppercase;
-    font-size:11px;
-    letter-spacing:0.05em;
-    text-align:left;
-  }
-  tbody td {
-    padding:11px 10px;
-    border-bottom:1px solid var(--gray-100);
-    color:var(--gray-800);
-  }
-  tbody tr:hover {
-    background:var(--gray-50);
-  }
+    .doc-meta {
+      font-size:13px;color:var(--gray-500);
+    }
 
-  .doc-icon {
-    font-size:16px;
-    margin-right:6px;
-  }
+    .upload-btn {
+      padding:12px 20px;border:none;border-radius:999px;
+      background:linear-gradient(to right,var(--gold1),var(--gold2));
+      color:var(--accent);font-weight:700;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(250,204,21,.35);
+      margin-bottom:30px;
+    }
 
-  /* BUTTONS */
-  .btn-outline {
-    border-radius:999px;
-    padding:7px 14px;
-    background:#fff;
-    border:1px solid var(--gray-300);
-    font-size:13px;
-    font-weight:500;
-    cursor:pointer;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    transition:0.18s ease;
-  }
+    .upload-btn:hover {
+      transform:translateY(-2px);
+      box-shadow:0 14px 28px rgba(250,204,21,.45);
+    }
+  </style>
 
-  .btn-outline:hover {
-    background:var(--gray-50);
-    transform:translateY(-1px);
-  }
-</style>
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <a href="artha-dashboard.html" class="menu-link">Dashboard</a>
-  <a href="artha-portfolio.html" class="menu-link">Portfolio</a>
-  <a href="artha-kpi-review.html" class="menu-link">KPI Review</a>
-  <a href="artha-communication.html" class="menu-link">Communication</a>
-  <a href="artha-documents.html" class="menu-link active">Documents</a>
-  <a href="create-artha-account.html" class="menu-link">Create Account</a>
-  <a href="artha-profile.html" class="menu-link">Profile</a>
-</aside>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="../artha-dashboard/artha-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="../artha-portfolio/artha-portfolio.html" class="menu-link">Portfolio</a>
+    <a href="../artha-kpi-review/artha-kpi-review.html" class="menu-link">KPI Review</a>
+    <a href="../artha-documents/artha-documents.html" class="menu-link active">Documents</a>
+    <a href="../artha-communication/artha-communication.html" class="menu-link">Communication</a>
+    <a href="../artha-create-account/create-artha-account.html" class="menu-link">Create Account</a>
+    <a href="../artha-profile/artha-profile.html" class="menu-link">Profile</a>
+  </aside>
 
-<!-- MAIN -->
-<main class="main">
-  <h1 class="page-title">Documents</h1>
-  <div class="breadcrumb">Artha Team · Central repository of files</div>
+  <!-- MAIN CONTENT -->
+  <main class="main">
 
-  <!-- COMPANY DOCUMENTS -->
-  <section class="card">
-    <div class="card-title">Portfolio Company Documents</div>
-    <div class="card-sub">Deal docs, IC memos, SHA, board decks, KPI packs (dummy only)</div>
+    <h1 class="page-title">Documents</h1>
+    <div class="breadcrumb">Artha Team · Document Library</div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Company</th>
-          <th>Document</th>
-          <th>Type</th>
-          <th>Uploaded</th>
-          <th>Action</th>
-        </tr>
-      </thead>
+    <button class="upload-btn">Upload New Document</button>
 
-      <tbody>
-        <tr>
-          <td>NovaTech</td>
-          <td><span class="doc-icon">📄</span>Board Deck – Q3 2025</td>
-          <td>PDF</td>
-          <td>15 Oct 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
+    <!-- DOCUMENT LIST -->
+    <section class="card">
+      <div class="doc-title">Quarterly Financial Report — Q1</div>
+      <div class="doc-meta">Uploaded: 12 Jan 2024 · PDF · 1.2MB</div>
+    </section>
 
-        <tr>
-          <td>Silverline</td>
-          <td><span class="doc-icon">📄</span>Shareholder Agreement</td>
-          <td>PDF</td>
-          <td>02 Sep 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
+    <section class="card">
+      <div class="doc-title">Artha Team Investment Summary</div>
+      <div class="doc-meta">Uploaded: 02 Feb 2024 · XLSX · 650KB</div>
+    </section>
 
-        <tr>
-          <td>GrowthLab</td>
-          <td><span class="doc-icon">📄</span>IC Memo (Initial)</td>
-          <td>PDF</td>
-          <td>28 Jun 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
+    <section class="card">
+      <div class="doc-title">Compliance — Vendor Approval Form</div>
+      <div class="doc-meta">Uploaded: 28 Feb 2024 · PDF · 490KB</div>
+    </section>
 
-        <tr>
-          <td>DeltaCorp</td>
-          <td><span class="doc-icon">📄</span>KPI Pack – Aug 2025</td>
-          <td>XLSX</td>
-          <td>05 Sep 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- FUND DOCUMENTS -->
-  <section class="card">
-    <div class="card-title">Fund Documents</div>
-    <div class="card-sub">Fund-level docs shared internally (dummy only)</div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Document</th>
-          <th>Type</th>
-          <th>Uploaded</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td><span class="doc-icon">📄</span>UIP Fund I – PPM</td>
-          <td>PDF</td>
-          <td>01 May 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-
-        <tr>
-          <td><span class="doc-icon">📄</span>UIP Fund I – LPA</td>
-          <td>PDF</td>
-          <td>10 May 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-
-        <tr>
-          <td><span class="doc-icon">📄</span>Quarterly Report – Q2 2025</td>
-          <td>PDF</td>
-          <td>14 Jul 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- INTERNAL TEMPLATES -->
-  <section class="card">
-    <div class="card-title">Internal Templates & Playbooks</div>
-    <div class="card-sub">Internal-only docs (UI-only placeholder)</div>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Document</th>
-          <th>Type</th>
-          <th>Uploaded</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td><span class="doc-icon">📄</span>KPI Review Checklist</td>
-          <td>PDF</td>
-          <td>20 Aug 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-
-        <tr>
-          <td><span class="doc-icon">📄</span>Founder Reporting Template</td>
-          <td>DOCX</td>
-          <td>12 Aug 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-
-        <tr>
-          <td><span class="doc-icon">📄</span>Capital Call SOP</td>
-          <td>PDF</td>
-          <td>22 Jul 2025</td>
-          <td><button class="btn-outline">View</button></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-</main>
+  </main>
 
 </body>
 </html>

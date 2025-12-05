@@ -3,32 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UIP — Dashboard</title>
+  <title>UIP — Investor Dashboard</title>
 
   <style>
     :root {
       --gold1: #fde68a;
       --gold2: #facc15;
-      --gold3: #fbbf24;
+      --accent: #5b3a00;
 
-      --gray-50:  #f9fafb;
+      --gray-50: #f9fafb;
       --gray-100: #f3f4f6;
       --gray-200: #e5e7eb;
       --gray-300: #d1d5db;
       --gray-500: #6b7280;
       --gray-600: #4b5563;
       --gray-700: #374151;
+      --gray-800: #1f2937;
 
-      --green1: #22c55e;
-      --green2: #bbf7d0;
-      --red1:   #ef4444;
-      --red2:   #fecaca;
-
-      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
-      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
-
-      --radius-card: 22px;
-      --radius-kpi: 18px;
+      --shadow: 0 22px 46px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
     }
 
     body {
@@ -41,8 +34,8 @@
     /* SIDEBAR */
     .sidebar {
       width: 240px;
+      background: #fff;
       height: 100vh;
-      background: #ffffff;
       border-right: 1px solid #eee;
       padding: 34px 20px;
       position: fixed;
@@ -56,8 +49,8 @@
       margin: 6px 0;
       border-radius: 999px;
       text-decoration: none;
-      color: #444;
       font-size: 15px;
+      color: #444;
       transition: 0.2s ease;
     }
 
@@ -69,7 +62,7 @@
     .menu-link.active {
       background: linear-gradient(to bottom, var(--gold1), var(--gold2));
       font-weight: 700;
-      color: #5b3a00;
+      color: var(--accent);
       box-shadow: 0 10px 20px rgba(250, 204, 21, 0.35);
     }
 
@@ -83,217 +76,42 @@
     .page-title {
       font-size: 26px;
       font-weight: 700;
-      margin-bottom: 28px;
-      color: #1f2937;
+      color: var(--gray-800);
+      margin-bottom: 8px;
     }
 
-    /* KPI CARDS */
-    .kpi-row {
-      display: flex;
-      gap: 26px;
-      margin-bottom: 40px;
-    }
-
-    .kpi-card {
-      flex: 1;
-      background: #ffffff;
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-kpi);
-      padding: 22px 28px;
-      box-shadow: var(--shadow-soft);
-      transition: 0.25s ease;
-    }
-
-    .kpi-label {
+    .breadcrumb {
       font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 18px;
+      color: var(--gray-500);
+      margin-bottom: 34px;
     }
 
-    .kpi-value {
-      font-size: 26px;
-      font-weight: 700;
-      text-align: center;
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
     }
 
-    /* CARD WRAPPER */
     .card {
-      background: #ffffff;
-      border-radius: var(--radius-card);
-      padding: 22px 30px 30px;
-      box-shadow: var(--shadow-card);
+      background: #fff;
+      padding: 26px 30px;
+      border-radius: var(--radius);
       border: 1px solid #f0f0f0;
-      margin-bottom: 40px;
+      box-shadow: var(--shadow);
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 600;
-      margin-bottom: 20px;
-      color: var(--gray-700);
-    }
-
-    /* FUND PERFORMANCE CHART */
-    .bar-chart {
-      display: grid;
-      grid-template-columns: 40px 1fr;
-      column-gap: 20px;
-    }
-
-    .chart-y {
-      display: flex;
-      flex-direction: column-reverse;
-      justify-content: space-between;
-      height: 240px;
-      padding-bottom: 8px;
-      font-size: 12px;
-      color: var(--gray-500);
-    }
-
-    .chart-frame {
-      position: relative;
-      height: 240px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 24px 8px;
-    }
-
-    /* Axes */
-    .chart-axes {
-      position: absolute;
-      inset: 0 0 0 0;
-      pointer-events: none;
-    }
-
-    .chart-axes::before,
-    .chart-axes::after {
-      content: "";
-      position: absolute;
-      background: var(--gray-300);
-    }
-
-    .chart-axes::before { left: 0; bottom: 0; width: 1px; height: 100%; }
-    .chart-axes::after  { left: 0; bottom: 0; width: 100%; height: 1px; }
-
-    .chart-grid {
-      position: absolute;
-      inset: 0 0 0 0;
-      background-image: repeating-linear-gradient(
-        to top,
-        rgba(209,213,219,0.4) 0,
-        rgba(209,213,219,0.4) 1px,
-        transparent 1px,
-        transparent 40px
-      );
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
-    .bar-group {
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .bar-value {
-      font-size: 12px;
-      color: var(--gray-700);
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-
-    .bar {
-      width: 40px;
-      border-radius: 8px 8px 0 0;
-      height: calc(var(--value) * 3px);
-      transition: 0.25s ease;
-    }
-
-    .positive { background: linear-gradient(to top, var(--green1), var(--green2)); }
-    .negative { background: linear-gradient(to top, var(--red1), var(--red2)); }
-
-    /* RESTORED GOLD HIGHLIGHT */
-    .bar-group.active .bar {
-      transform: translateY(-4px);
-      box-shadow:
-        0 16px 32px rgba(0,0,0,0.18),
-        0 0 0 3px rgba(250,204,21,0.75);
-    }
-
-    .bar-label {
-      font-size: 12px;
       color: var(--gray-600);
-      margin-top: 8px;
+      margin-bottom: 14px;
     }
 
-    /* TABLE STYLING (MATCHES PORTFOLIO) */
-    .table-wrapper {
-      background: #fff;
-      border-radius: var(--radius-card);
-      padding: 0;
-      overflow: hidden;
-      border: 1px solid #f0f0f0;
-      box-shadow: var(--shadow-card);
+    .card-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gray-800);
     }
-
-    table {
-      width: 100%;
-      border-spacing: 0;
-      font-size: 14px;
-    }
-
-    thead th {
-      background: var(--gray-100);
-      padding: 14px 22px;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gray-600);
-      font-weight: 600;
-      border-bottom: 1px solid var(--gray-200);
-    }
-
-    thead th:nth-child(1) { text-align: left; padding-left: 22px; }
-    thead th:nth-child(2),
-    thead th:nth-child(3) { text-align: right; padding-right: 22px; }
-    thead th:nth-child(4) { text-align: center; }
-
-    tbody td {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--gray-200);
-      background: #ffffff;
-    }
-
-    tbody tr:nth-child(even) td { background: var(--gray-50); }
-    tbody tr:hover td { background: #eef2ff; }
-
-    td:first-child { text-align: left; }
-    td:nth-child(2),
-    td:nth-child(3) { text-align: right; }
-    td:last-child { text-align: center; }
-
-    .status-pill {
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-block;
-    }
-
-    .active-pill  { background: rgba(16,185,129,0.15); color:#047857; }
-    .pending-pill { background: rgba(245,158,11,0.15); color:#b45309; }
-    .exited-pill  { background: rgba(107,114,128,0.18); color:#374151; }
-
-    .portfolio-link {
-      color: #111827;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .portfolio-link:hover { text-decoration: underline; }
   </style>
 </head>
 
@@ -301,151 +119,41 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a href="dashboard.html" class="menu-link active">Dashboard</a>
-    <a href="portfolio.html" class="menu-link">Portfolio</a>
-    <!-- Capital calls / statements already wired -->
-    <a href="capital-calls.html" class="menu-link">Capital Calls</a>
-    <a href="statements.html" class="menu-link">Statements</a>
-    <!-- FIXED: hook up Documents + Profile -->
-    <a href="documents.html" class="menu-link">Documents</a>
-    <a href="profile.html" class="menu-link">Profile</a>
+    <a href="../dashboard/dashboard.html" class="menu-link active">Dashboard</a>
+    <a href="../portfolio/portfolio.html" class="menu-link">Portfolio</a>
+    <a href="../capital-calls/capital-calls.html" class="menu-link">Capital Calls</a>
+    <a href="../statements/statements.html" class="menu-link">Statements</a>
+    <a href="../documents/documents.html" class="menu-link">Documents</a>
+    <a href="../profile/profile.html" class="menu-link">Profile</a>
   </aside>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="main">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="breadcrumb">Investor · Overview</div>
 
-    <h1 class="page-title">Dashboard Overview</h1>
+    <div class="cards">
+      <div class="card">
+        <div class="card-title">Total Investment</div>
+        <div class="card-value">$1,250,000</div>
+      </div>
 
-    <!-- KPI CARDS -->
-    <div class="kpi-row">
-      <div class="kpi-card"><div class="kpi-label">IRR</div><div class="kpi-value" data-kpi="irr">00.0%</div></div>
-      <div class="kpi-card"><div class="kpi-label">MOIC</div><div class="kpi-value" data-kpi="moic">0.00x</div></div>
-      <div class="kpi-card"><div class="kpi-label">TVPI</div><div class="kpi-value" data-kpi="tvpi">0.00x</div></div>
-    </div>
+      <div class="card">
+        <div class="card-title">Active Portfolio</div>
+        <div class="card-value">6 Companies</div>
+      </div>
 
-    <!-- FUND PERFORMANCE -->
-    <div class="card">
-      <div class="card-title">Fund Performance Over Time</div>
+      <div class="card">
+        <div class="card-title">Quarterly Return</div>
+        <div class="card-value">8.4%</div>
+      </div>
 
-      <div class="bar-chart">
-        <div class="chart-y">
-          <span>60%</span>
-          <span>40%</span>
-          <span>20%</span>
-          <span>0%</span>
-        </div>
-
-        <div class="chart-frame">
-          <div class="chart-grid"></div>
-          <div class="chart-axes"></div>
-
-          <div class="bar-group active" data-company="NovaTech">
-            <div class="bar-value">+40%</div>
-            <div class="bar positive" style="--value:40;"></div>
-            <div class="bar-label">NovaTech</div>
-          </div>
-
-          <div class="bar-group" data-company="Silverline">
-            <div class="bar-value">-20%</div>
-            <div class="bar negative" style="--value:20;"></div>
-            <div class="bar-label">Silverline</div>
-          </div>
-
-          <div class="bar-group" data-company="GrowthLab">
-            <div class="bar-value">+50%</div>
-            <div class="bar positive" style="--value:50;"></div>
-            <div class="bar-label">GrowthLab</div>
-          </div>
-
-          <div class="bar-group" data-company="DeltaCorp">
-            <div class="bar-value">+12.5%</div>
-            <div class="bar positive" style="--value:12.5;"></div>
-            <div class="bar-label">DeltaCorp</div>
-          </div>
-
-        </div>
+      <div class="card">
+        <div class="card-title">Pending Capital Calls</div>
+        <div class="card-value">$45,000</div>
       </div>
     </div>
-
-    <!-- TABLE -->
-    <div class="card">
-      <div class="card-title">Investment</div>
-
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr><th>Company</th><th>Amount Invested</th><th>Current</th><th>Status</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a class="portfolio-link" target="_blank" href="portfolio-detail-novatech.html">NovaTech</a></td>
-              <td>$5,000</td><td>$7,000</td>
-              <td><span class="status-pill active-pill">Active</span></td>
-            </tr>
-
-            <tr>
-              <td><a class="portfolio-link" target="_blank" href="portfolio-detail-silverline.html">Silverline</a></td>
-              <td>$10,000</td><td>$8,000</td>
-              <td><span class="status-pill pending-pill">Pending</span></td>
-            </tr>
-
-            <tr>
-              <td><a class="portfolio-link" target="_blank" href="portfolio-detail-growthlab.html">GrowthLab</a></td>
-              <td>$6,000</td><td>$9,000</td>
-              <td><span class="status-pill exited-pill">Exited</span></td>
-            </tr>
-
-            <tr>
-              <td><a class="portfolio-link" target="_blank" href="portfolio-detail-deltacorp.html">DeltaCorp</a></td>
-              <td>$12,000</td><td>$13,500</td>
-              <td><span class="status-pill active-pill">Active</span></td>
-            </tr>
-
-          </tbody>
-        </table>
-      </div>
-    </div>
-
   </main>
-
-  <!-- KPI AUTO UPDATE SCRIPT -->
-  <script>
-    const companyData = {
-      NovaTech:   { invested: 5000,  current: 7000 },
-      Silverline: { invested: 10000, current: 8000 },
-      GrowthLab:  { invested: 6000,  current: 9000 },
-      DeltaCorp:  { invested: 12000, current: 13500 }
-    };
-
-    const irrEl  = document.querySelector('[data-kpi="irr"]');
-    const moicEl = document.querySelector('[data-kpi="moic"]');
-    const tvpiEl = document.querySelector('[data-kpi="tvpi"]');
-
-    function updateKpis(name) {
-      const data = companyData[name];
-      if (!data) return;
-
-      const growth = ((data.current - data.invested) / data.invested) * 100;
-      const moic   = data.current / data.invested;
-      const tvpi   = moic;
-
-      irrEl.textContent  = growth.toFixed(1) + '%';
-      moicEl.textContent = moic.toFixed(2) + 'x';
-      tvpiEl.textContent = tvpi.toFixed(2) + 'x';
-    }
-
-    const barGroups = document.querySelectorAll('.bar-group');
-
-    barGroups.forEach(group => {
-      group.addEventListener('click', () => {
-        barGroups.forEach(g => g.classList.remove('active'));
-        group.classList.add('active');
-        updateKpis(group.dataset.company);
-      });
-    });
-
-    updateKpis('NovaTech'); // Default
-  </script>
 
 </body>
 </html>

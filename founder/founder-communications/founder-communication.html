@@ -7,384 +7,139 @@
 
   <style>
     :root {
-      --gold1: #fde68a;
-      --gold2: #facc15;
-      --gold3: #fbbf24;
+      --gold1:#fde68a; --gold2:#facc15; --accent:#5b3a00;
 
-      --gray-50:  #f9fafb;
-      --gray-100: #f3f4f6;
-      --gray-200: #e5e7eb;
-      --gray-300: #d1d5db;
-      --gray-400: #9ca3af;
-      --gray-500: #6b7280;
-      --gray-600: #4b5563;
-      --gray-700: #374151;
-      --gray-900: #111827;
+      --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
+      --gray-300:#d1d5db; --gray-500:#6b7280; --gray-700:#374151;
+      --gray-800:#1f2937;
 
-      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
-      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
-
-      --radius-card: 22px;
+      --radius:22px;
+      --shadow:0 22px 46px rgba(0,0,0,0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
-      display: flex;
+    body{
+      margin:0;
+      font-family:system-ui,sans-serif;
+      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#fff);
+      display:flex;
     }
 
     /* SIDEBAR */
-    .sidebar {
-      width: 240px;
-      height: 100vh;
-      background: #ffffff;
-      border-right: 1px solid #eee;
-      padding: 34px 20px;
-      position: fixed;
-      top: 0;
-      left: 0;
+    .sidebar{
+      width:240px;background:#fff;height:100vh;
+      border-right:1px solid #eee;padding:34px 20px;position:fixed;
     }
 
-    .menu-link {
-      display: block;
-      padding: 10px 16px;
-      margin: 6px 0;
-      border-radius: 999px;
-      text-decoration: none;
-      color: #444;
-      font-size: 15px;
-      transition: 0.2s ease;
+    .menu-link{
+      display:block;margin:6px 0;padding:10px 16px;
+      text-decoration:none;border-radius:999px;
+      font-size:15px;color:#444;transition:.2s;
     }
 
-    .menu-link:hover {
-      background: #f5f5f5;
-      padding-left: 22px;
-    }
+    .menu-link:hover{background:#f5f5f5;padding-left:22px;}
 
-    .menu-link.active {
-      background: linear-gradient(to bottom, var(--gold1), var(--gold2));
-      font-weight: 700;
-      color: #5b3a00;
-      box-shadow: 0 10px 20px rgba(250, 204, 21, 0.35);
+    .menu-link.active{
+      background:linear-gradient(to bottom,var(--gold1),var(--gold2));
+      font-weight:700;color:var(--accent);
+      box-shadow:0 10px 20px rgba(250,204,21,.35);
     }
 
     /* MAIN */
-    .main {
-      margin-left: 260px;
-      padding: 50px 60px 80px;
-      width: 100%;
+    .main{
+      margin-left:260px;padding:50px 60px 80px;
+      width:100%;
     }
 
-    .page-title {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #1f2937;
+    .page-title{
+      font-size:26px;font-weight:700;color:var(--gray-800);
+      margin-bottom:8px;
     }
 
-    .breadcrumb {
-      font-size: 14px;
-      color: var(--gray-500);
-      margin-bottom: 28px;
+    .breadcrumb{
+      font-size:14px;color:var(--gray-500);margin-bottom:30px;
     }
 
-    .comm-layout {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 22px;
+    /* CARD */
+    .card{
+      background:#fff;padding:26px 32px;
+      border-radius:var(--radius);border:1px solid #f0f0f0;
+      box-shadow:var(--shadow);margin-bottom:30px;max-width:700px;
     }
 
-    /* LEFT — THREAD LIST */
-    .threads-card {
-      background: #ffffff;
-      border-radius: var(--radius-card);
-      padding: 18px 18px 16px;
-      border: 1px solid #f0f0f0;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      height: 520px;
+    .msg-box{
+      width:100%;padding:14px 16px;
+      border-radius:12px;border:1px solid var(--gray-200);
+      background:#fafafa;font-size:15px;margin-bottom:18px;
     }
 
-    .threads-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    .send-btn{
+      padding:12px 20px;border:none;border-radius:999px;
+      background:linear-gradient(to right,var(--gold1),var(--gold2));
+      color:var(--accent);font-weight:700;cursor:pointer;
+      box-shadow:0 8px 18px rgba(250,204,21,.35);
     }
 
-    .threads-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--gray-700);
+    .send-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 24px rgba(250,204,21,.45);
     }
 
-    .new-thread-btn {
-      background: linear-gradient(to right, var(--gold1), var(--gold2));
-      border-radius: 999px;
-      padding: 6px 14px;
-      border: none;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #5b3a00;
-      box-shadow: 0 8px 18px rgba(250,204,21,0.35);
-      transition: 0.18s ease;
+    .thread{
+      margin-top:20px;padding-top:20px;border-top:1px solid var(--gray-200);
     }
 
-    .new-thread-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 22px rgba(250,204,21,0.45);
+    .msg{
+      background:#fafafa;padding:14px 18px;
+      border-radius:14px;margin-bottom:12px;
+      border:1px solid var(--gray-200);
     }
 
-    .threads-sub {
-      font-size: 12px;
-      color: var(--gray-500);
-      margin-bottom: 10px;
-    }
-
-    .thread-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .thread-item {
-      padding: 10px;
-      border-radius: 14px;
-      margin-bottom: 6px;
-      transition: 0.18s ease;
-      cursor: pointer;
-    }
-
-    .thread-item:hover {
-      background: #f9fafb;
-    }
-
-    .thread-item.active {
-      background: #fff7e5;
-      border: 1px solid rgba(250,204,21,0.8);
-      box-shadow: 0 8px 16px rgba(250,204,21,0.18);
-    }
-
-    .thread-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray-900);
-      margin-bottom: 2px;
-    }
-
-    .thread-preview {
-      font-size: 12px;
-      color: var(--gray-500);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* RIGHT — CHAT */
-    .chat-card {
-      background: #ffffff;
-      border-radius: var(--radius-card);
-      padding: 18px 18px 14px;
-      border: 1px solid #f0f0f0;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      height: 520px;
-    }
-
-    .chat-header {
-      border-bottom: 1px solid var(--gray-200);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-
-    .chat-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--gray-900);
-    }
-
-    .messages-scroll {
-      flex: 1;
-      overflow-y: auto;
-      margin-bottom: 8px;
-    }
-
-    .message-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .message-row.self {
-      flex-direction: row-reverse;
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .avatar-artha { background: #4f46e5; }
-    .avatar-founder { background: #0284c7; }
-
-    .bubble {
-      max-width: 70%;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .bubble-artha {
-      background: #f3f4f6;
-      border: 1px solid var(--gray-300);
-    }
-
-    .bubble-founder {
-      background: linear-gradient(to right, var(--gold1), var(--gold2));
-      color: #5b3a00;
-    }
-
-    .chat-input-wrap {
-      border-top: 1px solid var(--gray-200);
-      padding-top: 8px;
-    }
-
-    .message-input {
-      width: 100%;
-      border-radius: 999px;
-      border: 1px solid var(--gray-300);
-      padding: 9px 14px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .send-btn {
-      margin-top: 6px;
-      padding: 8px 16px;
-      background: linear-gradient(to right, var(--gold1), var(--gold2));
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      color: #5b3a00;
-      font-weight: 600;
+    .from{
+      font-size:12px;color:var(--gray-500);margin-bottom:4px;
     }
   </style>
 </head>
 
 <body>
 
-  <!-- SIDEBAR FIXED -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a href="founder-dashboard.html" class="menu-link">Dashboard</a>
-    <a href="kpi-submission.html" class="menu-link">KPI Updates</a>
-    <a href="founder-documents.html" class="menu-link">Documents</a>
-    <a href="founder-communication.html" class="menu-link active">Communication</a>
-    <a href="founder-profile.html" class="menu-link">Profile</a>
+    <a href="../founder-dashboard/founder-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="../founder-kpi/founder-kpi.html" class="menu-link">KPI</a>
+    <a href="../founder-documents/founder-documents.html" class="menu-link">Documents</a>
+    <a href="../founder-communication/founder-communication.html" class="menu-link active">Communication</a>
+    <a href="../founder-profile/founder-profile.html" class="menu-link">Profile</a>
   </aside>
 
   <!-- MAIN -->
   <main class="main">
+
     <h1 class="page-title">Communication</h1>
-    <div class="breadcrumb">Messages · Amit Sharma (NovaTech)</div>
+    <div class="breadcrumb">Founder · Messages with Artha Team</div>
 
-    <section class="comm-layout">
+    <section class="card">
 
-      <!-- LEFT THREAD LIST -->
-      <aside class="threads-card">
-        <div class="threads-top">
-          <div class="threads-title">Message Threads</div>
-          <button class="new-thread-btn" id="newThreadBtn">+ New Chat</button>
+      <textarea class="msg-box" rows="4" placeholder="Write a message..."></textarea>
+
+      <button class="send-btn">Send Message</button>
+
+      <div class="thread">
+
+        <div class="msg">
+          <div class="from">Artha Team · 12 Feb 2025</div>
+          Please share the updated financial model for review.
         </div>
 
-        <div class="threads-sub">Conversations with Artha Team</div>
-
-        <ul class="thread-list" id="threadList">
-
-          <li class="thread-item active">
-            <div class="thread-title">Monthly KPI Review — April</div>
-            <div class="thread-preview">Thanks Amit, we reviewed your April KPI update...</div>
-          </li>
-
-        </ul>
-      </aside>
-
-      <!-- RIGHT CHAT -->
-      <section class="chat-card">
-        <header class="chat-header">
-          <div class="chat-title" id="chatTitle">Monthly KPI Review — April</div>
-        </header>
-
-        <div class="messages-scroll" id="messages">
-          <div class="message-row">
-            <div class="avatar avatar-artha">AT</div>
-            <div class="bubble bubble-artha">Hi Amit, thanks for the update...</div>
-          </div>
-
-          <div class="message-row self">
-            <div class="avatar avatar-founder">AS</div>
-            <div class="bubble bubble-founder">Sure, I’ll share it tonight.</div>
-          </div>
+        <div class="msg">
+          <div class="from">You · 12 Feb 2025</div>
+          Sure, I will upload it today.
         </div>
 
-        <div class="chat-input-wrap">
-          <textarea class="message-input" placeholder="Write a message…"></textarea>
-          <button class="send-btn">Send ➤</button>
-        </div>
-      </section>
+      </div>
 
     </section>
+
   </main>
-
-<script>
-  const threadList = document.getElementById("threadList");
-  const newThreadBtn = document.getElementById("newThreadBtn");
-  const chatTitle = document.getElementById("chatTitle");
-  const messages = document.getElementById("messages");
-
-  newThreadBtn.addEventListener("click", () => {
-
-    // Create new blank thread
-    const li = document.createElement("li");
-    li.className = "thread-item active";
-    li.innerHTML = `
-      <div class="thread-title">New Conversation</div>
-      <div class="thread-preview">Start typing to begin...</div>
-    `;
-
-    // Remove previous 'active'
-    document.querySelectorAll(".thread-item").forEach(item => item.classList.remove("active"));
-
-    // Add into thread list
-    threadList.prepend(li);
-
-    // Update chat window
-    chatTitle.textContent = "New Conversation";
-    messages.innerHTML = `
-      <div class="message-row">
-        <div class="avatar avatar-artha">AT</div>
-        <div class="bubble bubble-artha">Artha Team will reply shortly.</div>
-      </div>
-    `;
-  });
-</script>
 
 </body>
 </html>

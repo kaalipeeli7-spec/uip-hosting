@@ -1,174 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UIP — Founder Profile</title>
 
   <style>
     :root {
-      --gold1: #fde68a;
-      --gold2: #facc15;
-      --gold3: #fbbf24;
+      --gold1:#fde68a; --gold2:#facc15; --accent:#5b3a00;
 
-      --gray-50:  #f9fafb;
-      --gray-100: #f3f4f6;
-      --gray-200: #e5e7eb;
-      --gray-300: #d1d5db;
-      --gray-500: #6b7280;
-      --gray-600: #4b5563;
-      --gray-700: #374151;
+      --gray-50:#f9fafb; --gray-100:#f3f4f6;
+      --gray-200:#e5e7eb; --gray-300:#d1d5db;
+      --gray-500:#6b7280; --gray-700:#374151;
+      --gray-800:#1f2937;
 
-      --radius-card: 22px;
-      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+      --radius:22px;
+      --shadow:0 22px 46px rgba(0,0,0,0.08);
     }
 
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
-      display: flex;
+    body{
+      margin:0;
+      font-family:system-ui,sans-serif;
+      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#fff);
+      display:flex;
     }
 
     /* SIDEBAR */
-    .sidebar {
-      width: 240px;
-      height: 100vh;
-      background: #ffffff;
-      border-right: 1px solid #eee;
-      padding: 34px 20px;
-      position: fixed;
-      top: 0;
-      left: 0;
+    .sidebar{
+      width:240px;background:#fff;height:100vh;
+      border-right:1px solid #eee;padding:34px 20px;
+      position:fixed;top:0;left:0;
     }
 
-    .menu-link {
-      display: block;
-      padding: 10px 16px;
-      margin: 6px 0;
-      border-radius: 999px;
-      text-decoration: none;
-      color: #444;
-      font-size: 15px;
-      transition: 0.2s;
+    .menu-link{
+      display:block;margin:6px 0;padding:10px 16px;
+      border-radius:999px;text-decoration:none;
+      font-size:15px;color:#444;transition:.2s;
     }
 
-    .menu-link:hover {
-      background: #f5f5f5;
-      padding-left: 22px;
-    }
+    .menu-link:hover{background:#f5f5f5;padding-left:22px;}
 
-    .menu-link.active {
-      background: linear-gradient(to bottom, var(--gold1), var(--gold2));
-      font-weight: 700;
-      color: #5b3a00;
-      box-shadow: 0 10px 20px rgba(250,204,21,0.35);
+    .menu-link.active{
+      background:linear-gradient(to bottom,var(--gold1),var(--gold2));
+      font-weight:700;color:var(--accent);
+      box-shadow:0 10px 20px rgba(250,204,21,.35);
     }
 
     /* MAIN */
-    .main {
-      margin-left: 260px;
-      padding: 50px 60px 80px;
-      width: 100%;
+    .main{
+      margin-left:260px;padding:50px 60px 80px;width:100%;
     }
 
-    .page-title {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #1f2937;
+    .page-title{
+      font-size:26px;font-weight:700;color:var(--gray-800);
+      margin-bottom:8px;
     }
 
-    .breadcrumb {
-      font-size: 14px;
-      color: var(--gray-500);
-      margin-bottom: 26px;
+    .breadcrumb{
+      font-size:14px;color:var(--gray-500);margin-bottom:30px;
     }
 
-    /* CARD */
-    .card {
-      background: #ffffff;
-      border-radius: var(--radius-card);
-      padding: 26px 30px 32px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid #f0f0f0;
-      max-width: 640px;
+    .card{
+      background:#fff;padding:32px;border-radius:var(--radius);
+      border:1px solid #f0f0f0;box-shadow:var(--shadow);
+      width:480px;
     }
 
-    .card-title {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 18px;
-      color: var(--gray-700);
+    .label{
+      font-size:14px;color:var(--gray-600);
+      margin-bottom:6px;display:block;
     }
 
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid #f3f4f6;
+    .input{
+      width:100%;padding:12px 14px;
+      border-radius:12px;border:1px solid var(--gray-200);
+      background:#fafafa;font-size:15px;margin-bottom:18px;
     }
 
-    .info-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #374151;
+    .save-btn{
+      padding:12px 22px;border:none;border-radius:999px;
+      background:linear-gradient(to right,var(--gold1),var(--gold2));
+      color:var(--accent);font-weight:700;
+      cursor:pointer;box-shadow:0 10px 20px rgba(250,204,21,.35);
     }
 
-    .info-value {
-      font-size: 14px;
-      color: #4b5563;
-    }
-
-    .profile-buttons {
-      margin-top: 26px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .primary-btn,
-    .logout-btn {
-      border-radius: 999px;
-      padding: 10px 22px;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      border: none;
-      transition: 0.18s;
-    }
-
-    .primary-btn {
-      background: linear-gradient(to right, var(--gold1), var(--gold2));
-      color: #5b3a00;
-      box-shadow: 0 8px 18px rgba(250,204,21,0.35);
-    }
-
-    .primary-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(250,204,21,0.45);
-    }
-
-    .logout-btn {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-    }
-
-    .logout-btn:hover {
-      background: #fecaca;
-    }
-
-    @media (max-width: 700px) {
-      .main {
-        padding: 30px 20px 60px;
-      }
-      .sidebar {
-        display: none;
-      }
+    .save-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 16px 28px rgba(250,204,21,.45);
     }
   </style>
 </head>
@@ -177,52 +95,34 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a href="founder-dashboard.html" class="menu-link">Dashboard</a>
-    <a href="kpi-submission.html" class="menu-link">KPI Updates</a>
-    <a href="founder-documents.html" class="menu-link">Documents</a>
-    <a href="founder-communication.html" class="menu-link">Communication</a>
-    <a href="founder-profile.html" class="menu-link active">Profile</a>
+    <a href="../founder-dashboard/founder-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="../founder-kpi/founder-kpi.html" class="menu-link">KPI</a>
+    <a href="../founder-documents/founder-documents.html" class="menu-link">Documents</a>
+    <a href="../founder-communication/founder-communication.html" class="menu-link">Communication</a>
+    <a href="../founder-profile/founder-profile.html" class="menu-link active">Profile</a>
   </aside>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="main">
+
     <h1 class="page-title">Profile</h1>
-    <div class="breadcrumb">Founder · Account Settings</div>
+    <div class="breadcrumb">Founder · Personal Details</div>
 
     <section class="card">
-      <div class="card-title">Account Information</div>
 
-      <div class="info-row">
-        <div class="info-label">Founder Name</div>
-        <div class="info-value">Amit Sharma</div>
-      </div>
+      <label class="label">Full Name</label>
+      <input type="text" class="input" value="Amit Sharma">
 
-      <div class="info-row">
-        <div class="info-label">Startup Name</div>
-        <div class="info-value">NovaTech</div>
-      </div>
+      <label class="label">Email</label>
+      <input type="email" class="input" value="amit.sharma@company.com">
 
-      <div class="info-row">
-        <div class="info-label">Registered Email</div>
-        <div class="info-value">test@uip.com</div>
-      </div>
+      <label class="label">Phone</label>
+      <input type="text" class="input" value="+91 98765 43210">
 
-      <div class="info-row">
-        <div class="info-label">Role</div>
-        <div class="info-value">Founder</div>
-      </div>
-
-      <div class="info-row">
-        <div class="info-label">Account Status</div>
-        <div class="info-value">Active</div>
-      </div>
-
-      <div class="profile-buttons">
-        <button class="primary-btn">🔒 Change Password</button>
-        <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
-      </div>
+      <button class="save-btn">Save Changes</button>
 
     </section>
+
   </main>
 
 </body>

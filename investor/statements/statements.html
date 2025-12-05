@@ -97,15 +97,11 @@
     tbody tr:nth-child(even) td{background:var(--gray-50);}
     tbody tr:hover td{background:#eef2ff;}
 
-    /* Download button */
     .download-btn{
-      padding:8px 16px;
-      border-radius:10px;
-      border:none;
-      cursor:pointer;
+      padding:8px 16px;border-radius:10px;
+      border:none;cursor:pointer;
       background:linear-gradient(to right,var(--gold1),var(--gold2));
-      font-weight:700;
-      color:var(--accent);
+      font-weight:700;color:var(--accent);
       box-shadow:0 6px 16px rgba(250,204,21,.22);
       transition:.2s;
     }
@@ -121,12 +117,12 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <a href="dashboard.html" class="menu-link">Dashboard</a>
-    <a href="portfolio.html" class="menu-link">Portfolio</a>
-    <a href="capital-calls.html" class="menu-link">Capital Calls</a>
+    <a href="../dashboard/dashboard.html" class="menu-link">Dashboard</a>
+    <a href="../portfolio/portfolio.html" class="menu-link">Portfolio</a>
+    <a href="../capital-calls/capital-calls.html" class="menu-link">Capital Calls</a>
     <a href="statements.html" class="menu-link active">Statements</a>
-    <a href="documents.html" class="menu-link">Documents</a>
-    <a href="profile.html" class="menu-link">Profile</a>
+    <a href="../documents/documents.html" class="menu-link">Documents</a>
+    <a href="../profile/profile.html" class="menu-link">Profile</a>
   </aside>
 
   <!-- MAIN -->
@@ -143,29 +139,30 @@
         <thead>
           <tr>
             <th>Period</th>
-            <th>Fund</th>
-            <th>Report Type</th>
-            <th>Generated On</th>
-            <th></th>
+            <th>Company</th>
+            <th>Statement</th>
           </tr>
         </thead>
 
         <tbody>
           <tr>
-            <td>Q4 2024</td>
-            <td>UIP Fund II</td>
-            <td>Portfolio Summary</td>
-            <td>12 Jan 2025</td>
+            <td>Q1 2025</td>
+            <td>DeltaCorp</td>
             <td><button class="download-btn">Download</button></td>
           </tr>
 
           <tr>
-            <td>Q3 2024</td>
-            <td>UIP Fund II</td>
-            <td>Capital Account</td>
-            <td>05 Oct 2024</td>
+            <td>Q1 2025</td>
+            <td>GrowthLab</td>
             <td><button class="download-btn">Download</button></td>
           </tr>
+
+          <tr>
+            <td>Q4 2024</td>
+            <td>Silverline</td>
+            <td><button class="download-btn">Download</button></td>
+          </tr>
+
         </tbody>
       </table>
     </section>
@@ -178,29 +175,24 @@
         <thead>
           <tr>
             <th>Year</th>
-            <th>Fund</th>
-            <th>Document</th>
-            <th>Generated On</th>
-            <th></th>
+            <th>Company</th>
+            <th>Statement</th>
           </tr>
         </thead>
 
         <tbody>
           <tr>
             <td>2024</td>
-            <td>UIP Fund I</td>
-            <td>Audited Financials</td>
-            <td>22 Jan 2025</td>
+            <td>NovaTech</td>
             <td><button class="download-btn">Download</button></td>
           </tr>
 
           <tr>
-            <td>2023</td>
-            <td>UIP Fund I</td>
-            <td>Audited Financials</td>
-            <td>28 Jan 2024</td>
+            <td>2024</td>
+            <td>DeltaCorp</td>
             <td><button class="download-btn">Download</button></td>
           </tr>
+
         </tbody>
       </table>
     </section>

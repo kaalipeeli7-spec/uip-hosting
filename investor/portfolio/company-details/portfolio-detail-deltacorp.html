@@ -3,262 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UIP — DeltaCorp Detail</title>
+  <title>UIP — DeltaCorp Details</title>
 
   <style>
     :root {
-      --gold1: #fde68a; --gold2: #facc15; --gold3: #fbbf24;
+      --gold1:#fde68a; --gold2:#facc15; --accent:#5b3a00;
+
       --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
       --gray-300:#d1d5db; --gray-500:#6b7280; --gray-700:#374151;
-      --shadow-soft:0 14px 30px rgba(0,0,0,0.06);
-      --shadow-card:0 22px 46px rgba(0,0,0,0.08);
-      --radius-card:22px;
+      --gray-800:#1f2937;
+
+      --radius:22px;
+      --shadow:0 22px 46px rgba(0,0,0,0.08);
     }
 
-    body { margin:0; font-family:system-ui,sans-serif;
-      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#ffffff);
-      display:flex; flex-direction:row; }
+    body {
+      margin:0;
+      font-family:system-ui,sans-serif;
+      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#fff);
+      display:flex;
+    }
 
+    /* SIDEBAR */
     .sidebar{
-      width:240px;height:100vh;background:#fff;border-right:1px solid #eee;
-      padding:34px 20px;position:fixed;top:0;left:0;
+      width:240px;background:#fff;height:100vh;
+      border-right:1px solid #eee;padding:34px 20px;
+      position:fixed;left:0;top:0;
     }
-
     .menu-link{
-      display:block;padding:10px 16px;margin:6px 0;border-radius:999px;
-      text-decoration:none;color:#444;font-size:15px;transition:0.2s ease;
+      display:block;margin:6px 0;padding:10px 16px;
+      border-radius:999px;text-decoration:none;
+      color:#444;font-size:15px;transition:.2s;
     }
-
-    .menu-link:hover{background:#f5f5f5;padding-left:22px;}
-
+    .menu-link:hover{
+      background:#f5f5f5;padding-left:22px;
+    }
     .menu-link.active{
       background:linear-gradient(to bottom,var(--gold1),var(--gold2));
-      font-weight:700;color:#5b3a00;box-shadow:0 10px 20px rgba(250,204,21,0.35);
+      color:var(--accent);font-weight:700;
+      box-shadow:0 10px 20px rgba(250,204,21,.35);
     }
 
-    @media(max-width:900px){
-      .sidebar{width:200px;}
-      .main{margin-left:210px;}
+    /* MAIN */
+    .main{
+      margin-left:260px;
+      padding:50px 60px 80px;width:100%;
+    }
+    .page-title{
+      font-size:26px;font-weight:700;
+      color:var(--gray-800);margin-bottom:8px;
+    }
+    .breadcrumb{
+      font-size:14px;color:var(--gray-500);
+      margin-bottom:30px;
     }
 
-    @media(max-width:600px){
-      .sidebar{
-        width:100%;height:auto;border-bottom:1px solid #eee;border-right:none;
-        display:flex;justify-content:space-around;padding:12px 10px;
-        position:fixed;top:0;left:0;z-index:50;
-      }
-      .menu-link{padding:6px 10px;margin:0;font-size:13px;}
-      body{flex-direction:column;}
-      .main{margin-left:0;margin-top:70px;padding:26px 22px 60px;}
+    .card{
+      background:#fff;padding:26px 30px;
+      border-radius:var(--radius);
+      border:1px solid #f0f0f0;
+      box-shadow:var(--shadow);
+      margin-bottom:34px;
     }
 
-    .main{margin-left:260px;padding:50px 60px 80px;width:100%;}
-    .page-title{font-size:30px;font-weight:700;margin-bottom:6px;color:#1f2937;}
-    .breadcrumb{font-size:14px;color:#6b7280;margin-bottom:28px;}
-
-    .summary-card{
-      background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-card);
-      padding:32px;margin-bottom:40px;display:flex;justify-content:space-between;
-      gap:20px;box-shadow:var(--shadow-soft);
+    .section-title{
+      font-size:18px;font-weight:700;
+      margin-bottom:12px;color:var(--gray-700);
     }
 
-    .summary-block{width:48%;}
-    @media(max-width:900px){.summary-card{flex-direction:column;} .summary-block{width:100%;}}
-
-    .summary-title{font-size:14px;color:#6b7280;margin-bottom:10px;text-transform:uppercase;}
-    .summary-value{font-size:26px;font-weight:700;margin-bottom:6px;}
-
-    .two-col{display:flex;gap:40px;margin-bottom:40px;}
-    @media(max-width:900px){.two-col{flex-direction:column;gap:26px;}}
-
-    .kpi-card,.docs-card{
-      flex:1;background:#fff;border-radius:var(--radius-card);padding:30px;
-      border:1px solid var(--gray-200);box-shadow:var(--shadow-card);
+    .text{
+      font-size:15px;line-height:1.6;color:var(--gray-700);
     }
-
-    .section-title{font-size:17px;font-weight:600;margin-bottom:20px;color:var(--gray-700);}
-
-    .kpi-chart-wrapper{
-      background:#ffffff;border:1px solid #e5e7eb;border-radius:18px;padding:25px;
-      box-shadow:0 12px 28px rgba(0,0,0,0.06);
-    }
-
-    .kpi-chart{width:100%;height:300px;}
-    .grid-lines line{stroke:#e5e7eb;stroke-width:1;stroke-dasharray:4;opacity:.7;}
-    .y-labels text,.x-labels text{font-size:12px;fill:#6b7280;font-weight:500;}
-    .dot{fill:#f5b300;stroke:white;stroke-width:2;}
-
-    .doc-pill{
-      display:inline-block;background:#f2f4f7;padding:10px 18px;border-radius:22px;
-      font-size:14px;margin:6px 0;cursor:pointer;
-    }
-
-    .notes-card{
-      background:#fff;border-radius:var(--radius-card);padding:32px;
-      border:1px solid var(--gray-200);box-shadow:var(--shadow-card);margin-top:20px;
-    }
-
-    .notes-title{font-size:18px;font-weight:600;margin-bottom:18px;color:var(--gray-700);}
-    .notes-area{
-      width:100%;height:150px;padding:16px 18px;border-radius:16px;border:1px solid #d1d5db;
-      resize:none;font-size:14px;background:#fafafa;outline:none;transition:0.2s ease;
-      margin-bottom:18px;box-sizing:border-box;
-    }
-
-    .notes-area:focus{
-      background:#fffef5;border-color:var(--gold2);
-      box-shadow:0 0 0 2px rgba(250,204,21,0.28);
-    }
-
-    .notes-actions{display:flex;justify-content:flex-end;}
-
-    .notes-button{
-      padding:10px 22px;border-radius:999px;border:none;cursor:pointer;font-size:14px;
-      font-weight:600;background:linear-gradient(to right,var(--gold1),var(--gold2));
-      color:#5b3a00;box-shadow:0 10px 20px rgba(250,204,21,0.35);transition:0.2s ease;
-    }
-
-    .notes-button:hover{
-      box-shadow:0 14px 28px rgba(250,204,21,0.45),0 0 0 1px rgba(161,98,7,0.15);
-      transform:translateY(-1px);
-    }
-
   </style>
 </head>
 
 <body>
 
-  <!-- SIDEBAR -->
+  <!-- SIDEBAR (2 LEVELS UP) -->
   <aside class="sidebar">
-    <a href="dashboard.html" class="menu-link">Dashboard</a>
-    <a href="portfolio.html" class="menu-link active">Portfolio</a>
-    <a href="capital-calls.html" class="menu-link">Capital Calls</a>
-    <a href="statements.html" class="menu-link">Statements</a>
-    <a href="documents.html" class="menu-link">Documents</a>
-    <a href="profile.html" class="menu-link">Profile</a>
+    <a href="../../dashboard/dashboard.html" class="menu-link">Dashboard</a>
+    <a href="../../portfolio/portfolio.html" class="menu-link active">Portfolio</a>
+    <a href="../../capital-calls/capital-calls.html" class="menu-link">Capital Calls</a>
+    <a href="../../statements/statements.html" class="menu-link">Statements</a>
+    <a href="../../documents/documents.html" class="menu-link">Documents</a>
+    <a href="../../profile/profile.html" class="menu-link">Profile</a>
   </aside>
 
   <!-- MAIN -->
   <main class="main">
 
-    <h1 class="page-title">DeltaCorp</h1>
-    <div class="breadcrumb">Portfolio Detail · Single company view</div>
+    <h1 class="page-title">DeltaCorp — Company Details</h1>
+    <div class="breadcrumb">Investor · Portfolio · DeltaCorp</div>
 
-    <!-- SUMMARY -->
-    <div class="summary-card">
-      <div class="summary-block">
-        <div class="summary-title">Invested Amount</div>
-        <div class="summary-value">$6,500</div>
-        <div class="summary-sub">Ownership: 0%</div>
-      </div>
+    <section class="card">
+      <h2 class="section-title">Company Overview</h2>
+      <p class="text">
+        DeltaCorp is a leading fintech startup focused on instant settlements,
+        automated invoicing, and digital trade finance workflows.
+      </p>
+    </section>
 
-      <div class="summary-block">
-        <div class="summary-title">Current Value & Deal Year</div>
-        <div class="summary-value">$6,200</div>
-        <div class="summary-sub">Deal Year: 20XX</div>
-      </div>
-    </div>
-
-    <!-- KPI + DOCUMENTS -->
-    <div class="two-col">
-
-      <div class="kpi-card">
-        <div class="section-title">KPI Chart · Key Metrics Over Time</div>
-
-        <div class="kpi-chart-wrapper">
-          <!-- KPI SVG Chart -->
-          <svg viewBox="0 0 600 300" class="kpi-chart" preserveAspectRatio="none">
-
-            <g class="grid-lines">
-              <line x1="60" y1="40" x2="560" y2="40"></line>
-              <line x1="60" y1="90" x2="560" y2="90"></line>
-              <line x1="60" y1="140" x2="560" y2="140"></line>
-              <line x1="60" y1="190" x2="560" y2="190"></line>
-              <line x1="60" y1="240" x2="560" y2="240"></line>
-            </g>
-
-            <g class="y-labels">
-              <text x="20" y="245">0</text>
-              <text x="20" y="195">20</text>
-              <text x="20" y="145">40</text>
-              <text x="20" y="95">60</text>
-              <text x="20" y="45">80</text>
-            </g>
-
-            <g class="x-labels">
-              <text x="80" y="270">Y1</text>
-              <text x="140" y="270">Y2</text>
-              <text x="200" y="270">Y3</text>
-              <text x="260" y="270">Y4</text>
-              <text x="320" y="270">Y5</text>
-              <text x="380" y="270">Y6</text>
-              <text x="440" y="270">Y7</text>
-              <text x="500" y="270">Y8</text>
-            </g>
-
-            <defs>
-              <linearGradient id="areaGradientDelta" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#fde68a" stop-opacity="0.1" />
-              </linearGradient>
-            </defs>
-
-            <path d="
-              M 80 220 
-              L 80 210 
-              L 140 190 
-              L 200 170
-              L 260 150
-              L 320 135
-              L 380 120
-              L 440 110
-              L 500 100
-              L 500 220
-              Z
-            " fill="url(#areaGradientDelta)"></path>
-
-            <polyline
-              points="80,210 140,190 200,170 260,150 320,135 380,120 440,110 500,100"
-              fill="none"
-              stroke="#fbbf24"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-
-            <circle class="dot" cx="80"  cy="210" r="6"></circle>
-            <circle class="dot" cx="140" cy="190" r="6"></circle>
-            <circle class="dot" cx="200" cy="170" r="6"></circle>
-            <circle class="dot" cx="260" cy="150" r="6"></circle>
-            <circle class="dot" cx="320" cy="135" r="6"></circle>
-            <circle class="dot" cx="380" cy="120" r="6"></circle>
-            <circle class="dot" cx="440" cy="110" r="6"></circle>
-            <circle class="dot" cx="500" cy="100" r="6"></circle>
-
-          </svg>
-        </div>
-      </div>
-
-      <div class="docs-card">
-        <div class="section-title">Documents</div>
-        <div class="doc-pill">📄 Pitch Deck</div><br>
-        <div class="doc-pill">📄 Shareholder Agreements</div><br>
-        <div class="doc-pill">📄 MIS Reports</div><br>
-        <div class="doc-pill">📄 Quarterly Updates</div>
-      </div>
-
-    </div>
-
-    <!-- NOTES -->
-    <div class="notes-card">
-      <div class="notes-title">Notes / Comments</div>
-      <textarea class="notes-area" placeholder="Write comments here."></textarea>
-
-      <div class="notes-actions">
-        <button type="button" class="notes-button">Submit Note</button>
-      </div>
-    </div>
+    <section class="card">
+      <h2 class="section-title">Latest Performance</h2>
+      <p class="text">
+        Quarterly growth remains strong at 12.4% with increased market
+        penetration across SME sectors.
+      </p>
+    </section>
 
   </main>
+
 </body>
 </html>
