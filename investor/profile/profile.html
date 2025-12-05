@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,92 +7,191 @@
 
   <style>
     :root {
-      --gold1:#fde68a; --gold2:#facc15; --accent:#5b3a00;
-      --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb;
-      --gray-300:#d1d5db; --gray-500:#6b7280; --gray-700:#374151;
-      --gray-800:#1f2937;
-      --radius:22px;
-      --shadow:0 22px 46px rgba(0,0,0,0.08);
+      --gold1: #fde68a;
+      --gold2: #facc15;
+      --gold3: #fbbf24;
+
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+
+      --radius-card: 22px;
     }
 
     body {
-      margin:0;
-      font-family:system-ui,sans-serif;
-      background:radial-gradient(circle at top,#ffe2f3,#f2f4ff 40%,#fff);
-      display:flex;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
     }
 
     /* SIDEBAR */
-    .sidebar{
-      width:240px;background:#fff;height:100vh;
-      border-right:1px solid #eee;padding:34px 20px;
-      position:fixed;top:0;left:0;
-    }
-    .menu-link{
-      display:block;margin:6px 0;padding:10px 16px;
-      border-radius:999px;text-decoration:none;
-      color:#444;font-size:15px;transition:.2s;
-    }
-    .menu-link:hover{background:#f5f5f5;padding-left:22px;}
-    .menu-link.active{
-      background:linear-gradient(to bottom,var(--gold1),var(--gold2));
-      color:var(--accent);font-weight:700;
-      box-shadow:0 10px 20px rgba(250,204,21,.35);
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
     }
 
-    /* MAIN */
-    .main{
-      margin-left:260px;
-      padding:50px 60px 80px;
-      width:100%;
+    .menu-link {
+      display: block;
+      padding: 10px 16px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #444;
+      font-size: 15px;
+      transition: 0.2s ease;
     }
 
-    .page-title{
-      font-size:26px;font-weight:700;color:var(--gray-800);
-      margin-bottom:8px;
+    .menu-link:hover {
+      background: #f5f5f5;
+      padding-left: 22px;
     }
 
-    .breadcrumb{
-      font-size:14px;color:var(--gray-500);margin-bottom:30px;
+    .menu-link.active {
+      background: linear-gradient(to bottom, var(--gold1), var(--gold2));
+      font-weight: 700;
+      color: #5b3a00;
+      box-shadow: 0 10px 20px rgba(250,204,21,0.35);
     }
 
-    /* CARD */
-    .card{
-      background:#fff;border-radius:var(--radius);
-      padding:30px;
-      border:1px solid #f0f0f0;
-      box-shadow:var(--shadow);
-      width:480px;
+    /* MAIN CONTENT */
+    .main {
+      margin-left: 260px;
+      padding: 50px 60px 80px;
+      width: 100%;
     }
 
-    .field{
-      margin-bottom:18px;
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1f2937;
     }
 
-    .label{
-      font-size:14px;color:var(--gray-600);
-      margin-bottom:6px;display:block;
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 28px;
     }
 
-    .input{
-      width:100%;padding:12px 14px;
-      border-radius:12px;border:1px solid var(--gray-200);
-      font-size:15px;background:#fafafa;
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 24px 28px 26px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f0f0f0;
+      margin-bottom: 26px;
     }
 
-    .save-btn{
-      margin-top:10px;padding:12px 22px;
-      border:none;border-radius:999px;
-      background:linear-gradient(to right,var(--gold1),var(--gold2));
-      font-size:15px;font-weight:700;
-      color:var(--accent);cursor:pointer;
-      box-shadow:0 10px 20px rgba(250,204,21,.35);
-    }
-    .save-btn:hover{
-      transform:translateY(-2px);
-      box-shadow:0 16px 28px rgba(250,204,21,.45);
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--gray-700);
     }
 
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .info-label {
+      color: var(--gray-500);
+    }
+
+    .info-value {
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--gray-500);
+      font-size: 13px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: none;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, var(--gold1), var(--gold2));
+      color: #5b3a00;
+      box-shadow: 0 10px 20px rgba(250,204,21,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 28px rgba(250,204,21,0.45),
+        0 0 0 1px rgba(161,98,7,0.15);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--gray-700);
+      border: 1px solid var(--gray-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--gray-50);
+    }
+
+    .security-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .compliance-list {
+      font-size: 14px;
+    }
+
+    .compliance-item {
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16,185,129,0.12);
+      color: #047857;
+      margin-left: 6px;
+    }
+
+    .logout-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+    }
   </style>
 </head>
 
@@ -105,33 +204,101 @@
     <a href="../capital-calls/capital-calls.html" class="menu-link">Capital Calls</a>
     <a href="../statements/statements.html" class="menu-link">Statements</a>
     <a href="../documents/documents.html" class="menu-link">Documents</a>
-    <a href="profile.html" class="menu-link active">Profile</a>
+    <a href="../profile/profile.html" class="menu-link active">Profile</a>
   </aside>
 
-  <!-- MAIN -->
+  <!-- MAIN CONTENT -->
   <main class="main">
     <h1 class="page-title">Profile</h1>
-    <div class="breadcrumb">Investor · Personal Settings</div>
+    <div class="breadcrumb">Investor · Account overview</div>
 
+    <!-- BASIC INFO -->
     <section class="card">
+      <div class="card-title">Basic Information</div>
 
-      <div class="field">
-        <label class="label">Full Name</label>
-        <input type="text" class="input" value="John Doe">
+      <div class="info-row">
+        <div class="info-label">Name</div>
+        <div class="info-value">Investor Name</div>
       </div>
 
-      <div class="field">
-        <label class="label">Email</label>
-        <input type="email" class="input" value="john.doe@example.com">
+      <div class="info-row">
+        <div class="info-label">Email</div>
+        <div class="info-value">investor@example.com</div>
       </div>
 
-      <div class="field">
-        <label class="label">Phone</label>
-        <input type="text" class="input" value="+1 555 123 4567">
+      <div class="info-row">
+        <div class="info-label">Phone</div>
+        <div class="info-value">+91-98765-43210</div>
       </div>
 
-      <button class="save-btn">Save Changes</button>
+      <div class="info-row">
+        <div class="info-label">Role</div>
+        <div class="info-value">Investor</div>
+      </div>
 
+      <div class="info-row">
+        <div class="info-label">Account Status</div>
+        <div class="info-value">
+          Active
+          <span class="status-pill">Active</span>
+        </div>
+      </div>
+
+      <p class="muted">Profile editing is coming soon — this is a read-only preview for now.</p>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="card">
+      <div class="card-title">Security</div>
+
+      <div class="info-row">
+        <div class="info-label">Password</div>
+        <div class="info-value">Last updated: 12/08/2024</div>
+      </div>
+
+      <div class="security-actions">
+        <button type="button" class="btn-pill btn-primary">Change Password</button>
+        <button type="button" class="btn-pill btn-outline">Two-factor Auth (Coming Soon)</button>
+      </div>
+
+      <p class="muted" style="margin-top: 10px;">
+        Strengthen your account by keeping your password unique and enabling 2FA when available.
+      </p>
+    </section>
+
+    <!-- COMPLIANCE -->
+    <section class="card">
+      <div class="card-title">Compliance</div>
+
+      <div class="compliance-list">
+        <div class="compliance-item">
+          KYC Status:
+          <span class="status-pill">Verified</span>
+        </div>
+
+        <div class="compliance-item">
+          AML Check:
+          <span class="status-pill">Completed</span>
+        </div>
+
+        <div class="compliance-item">
+          Last Updated: 01/09/2024
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOUT -->
+    <section class="card">
+      <div class="card-title">Session</div>
+      <div class="logout-wrap">
+        <button
+          type="button"
+          class="btn-pill btn-primary"
+          onclick="window.location.href='../../login.html'"
+        >
+          Logout
+        </button>
+      </div>
     </section>
 
   </main>
