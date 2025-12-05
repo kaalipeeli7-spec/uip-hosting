@@ -208,12 +208,11 @@ const tabs = document.querySelectorAll(".tab-button");
 const loginForm = document.getElementById("login-form");
 
 tabs.forEach((tab) => {
-tab.addEventListener("click", () => {
-tabs.forEach((t) => t.classList.remove("active"));
-tab.classList.add("active");
-
-loginForm.dataset.activeRole = tab.dataset.role;
-});
+    tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        loginForm.dataset.activeRole = tab.dataset.role;
+    });
 });
 
 /* LOGIN LOGIC */
@@ -227,44 +226,44 @@ const passShell = document.getElementById("pass-shell");
 const errorMsg = document.getElementById("error-msg");
 
 function attemptLogin() {
-const enteredEmail = email.value.trim();
-const enteredPass = password.value.trim();
+    const enteredEmail = email.value.trim();
+    const enteredPass = password.value.trim();
 
-const validEmail = "test@uip.com";
-const validPass = "UIP@123";
+    const validEmail = "test@uip.com";
+    const validPass = "UIP@123";
 
-if (enteredEmail !== validEmail || enteredPass !== validPass) {
-emailShell.classList.add("input-error");
-passShell.classList.add("input-error");
-errorMsg.style.display = "block";
-return;
-}
+    if (enteredEmail !== validEmail || enteredPass !== validPass) {
+        emailShell.classList.add("input-error");
+        passShell.classList.add("input-error");
+        errorMsg.style.display = "block";
+        return;
+    }
 
-emailShell.classList.remove("input-error");
-passShell.classList.remove("input-error");
-errorMsg.style.display = "none";
+    emailShell.classList.remove("input-error");
+    passShell.classList.remove("input-error");
+    errorMsg.style.display = "none";
 
-emailShell.classList.add("input-success");
-passShell.classList.add("input-success");
+    emailShell.classList.add("input-success");
+    passShell.classList.add("input-success");
 
-setTimeout(() => {
-emailShell.classList.remove("input-success");
-passShell.classList.remove("input-success");
+    setTimeout(() => {
+        emailShell.classList.remove("input-success");
+        passShell.classList.remove("input-success");
 
-const role = loginForm.dataset.activeRole;
+        const role = loginForm.dataset.activeRole;
 
-/* ✅ FIXED REDIRECTS FOR GITHUB PAGES */
-if (role === "Investor") {
-    window.location.href = "investor/dashboard/dashboard.html";
-} 
-else if (role === "Founder") {
-    window.location.href = "founder/founder dashboard/founder-dashboard.html";
-} 
-else if (role === "Artha Team") {
-    window.location.href = "artha/artha dashboard/artha-dashboard.html";
-}
+        /* ✅ UPDATED REDIRECTS FOR CLEAN FOLDER NAMES */
+        if (role === "Investor") {
+            window.location.href = "investor/dashboard/dashboard.html";
+        } 
+        else if (role === "Founder") {
+            window.location.href = "founder/founder-dashboard/founder-dashboard.html";
+        } 
+        else if (role === "Artha Team") {
+            window.location.href = "artha/artha-dashboard/artha-dashboard.html";
+        }
 
-}, 200);
+    }, 200);
 }
 
 /* BUTTON CLICK */
@@ -272,10 +271,10 @@ loginBtn.addEventListener("click", attemptLogin);
 
 /* PRESS ENTER TO LOGIN */
 document.addEventListener("keydown", (e) => {
-if (e.key === "Enter") {
-e.preventDefault();
-attemptLogin();
-}
+    if (e.key === "Enter") {
+        e.preventDefault();
+        attemptLogin();
+    }
 });
 </script>
 </body>
