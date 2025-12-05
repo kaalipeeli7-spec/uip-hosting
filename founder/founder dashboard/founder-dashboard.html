@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIP — Founder Dashboard (NovaTech)</title>
+
+  <style>
+    :root {
+      --gold1: #fde68a;
+      --gold2: #facc15;
+      --gold3: #fbbf24;
+
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+
+      --green1: #22c55e;
+      --green2: #bbf7d0;
+
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+
+      --radius-card: 22px;
+      --radius-kpi: 18px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 10px 16px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #444;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .menu-link:hover {
+      background: #f5f5f5;
+      padding-left: 22px;
+    }
+
+    .menu-link.active {
+      background: linear-gradient(to bottom, var(--gold1), var(--gold2));
+      font-weight: 700;
+      color: #5b3a00;
+      box-shadow: 0 10px 20px rgba(250, 204, 21, 0.35);
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      margin-left: 260px;
+      padding: 50px 60px 80px;
+      width: 100%;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 26px;
+    }
+
+    /* KPI CARDS */
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      flex: 1 1 170px;
+      min-width: 170px;
+      background: #ffffff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-kpi);
+      padding: 16px 20px 18px;
+      box-shadow: var(--shadow-soft);
+      transition: 0.25s ease;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .kpi-subtext {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 40px rgba(0,0,0,0.08),
+        0 0 0 1px rgba(250,204,21,0.2);
+    }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 22px 26px 26px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f0f0f0;
+      margin-bottom: 30px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--gray-700);
+    }
+
+    /* CHART WRAPPER */
+    .chart-wrapper {
+      border-radius: 18px;
+      border: 1px solid var(--gray-200);
+      background: #ffffff;
+      padding: 14px 16px 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+
+    .kpi-chart {
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+
+    .axis {
+      stroke: var(--gray-300);
+      stroke-width: 1;
+    }
+
+    .grid-line {
+      stroke: var(--gray-200);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0.7;
+    }
+
+    .axis-label {
+      font-size: 11px;
+      fill: var(--gray-500);
+    }
+
+    .kpi-line {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      opacity: 0;
+    }
+
+    .kpi-line.revenue {
+      stroke: #f59e0b;
+    }
+
+    .kpi-line.burn {
+      stroke: #6b7280;
+    }
+
+    .kpi-line.animate-in {
+      animation: draw-line 1.1s ease-out forwards;
+    }
+
+    .kpi-dot {
+      r: 4;
+      stroke: #ffffff;
+      stroke-width: 1.6;
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .kpi-dot.revenue-dot {
+      fill: #fbbf24;
+    }
+
+    .kpi-dot.burn-dot {
+      fill: #6b7280;
+    }
+
+    .kpi-dot.animate-in {
+      animation: pop-dot 0.4s ease-out forwards;
+    }
+
+    .chart-legend {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--gray-600);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 999px;
+    }
+
+    .legend-swatch.revenue {
+      background: #f59e0b;
+    }
+
+    .legend-swatch.burn {
+      background: #6b7280;
+    }
+
+    /* REMINDER CARD */
+    .reminder-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .reminder-main {
+      font-size: 14px;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .reminder-date {
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .reminder-sub {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    .reminder-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16,185,129,0.12);
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    /* ANIMATIONS */
+    @keyframes draw-line {
+      from { stroke-dashoffset: 800; opacity: 0; }
+      to   { stroke-dashoffset: 0;   opacity: 1; }
+    }
+
+    @keyframes pop-dot {
+      0%   { opacity: 0; transform: scale(0.4); }
+      60%  { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        margin-left: 0;
+        padding: 26px 20px 60px;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR (UPDATED SLUGS) -->
+  <aside class="sidebar">
+    <a href="founder-dashboard.html" class="menu-link active">Dashboard</a>
+    <a href="founder-kpi.html" class="menu-link">KPI Updates</a>
+    <a href="founder-documents.html" class="menu-link">Documents</a>
+    <a href="founder-communication.html" class="menu-link">Communication</a>
+    <a href="founder-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h1 class="page-title">Founder Dashboard — NovaTech</h1>
+    <div class="page-subtitle">High-level view of revenue, burn and runway</div>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Revenue (current month)</div>
+        <div class="kpi-value" data-metric="revenue">₹0</div>
+        <div class="kpi-subtext">Based on latest monthly data</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Burn Rate</div>
+        <div class="kpi-value" data-metric="burn">₹0</div>
+        <div class="kpi-subtext">Operating + team expenses</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Runway</div>
+        <div class="kpi-value" data-metric="runway">0 months</div>
+        <div class="kpi-subtext">Auto: Cash in bank ÷ burn</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Growth % (MoM)</div>
+        <div class="kpi-value" data-metric="growth">0%</div>
+        <div class="kpi-subtext">Revenue vs previous month</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Team Size</div>
+        <div class="kpi-value" data-metric="team">0</div>
+        <div class="kpi-subtext">Full-time team members</div>
+      </div>
+    </section>
+
+    <!-- CHART CARD -->
+    <section class="card">
+      <div class="card-title">Monthly Performance Trend</div>
+
+      <div class="chart-wrapper">
+        <svg class="kpi-chart" viewBox="0 0 640 260" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="chart-legend">
+        <div class="legend-item">
+          <span class="legend-swatch revenue"></span><span>Revenue (₹)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch burn"></span><span>Burn Rate (₹)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- REMINDER CARD -->
+    <section class="card reminder-card">
+      <div>
+        <div class="reminder-main">
+          Next KPI update due on:
+          <span class="reminder-date" data-kpi-due>15/12/2025</span>
+        </div>
+        <div class="reminder-sub">
+          Please ensure revenue, burn, runway and team metrics are updated before the deadline.
+        </div>
+      </div>
+      <div class="reminder-pill">On track</div>
+    </section>
+
+  </main>
+
+  <script>
+    // ======== DUMMY DATA ========
+    const monthlyData = [
+      { label: 'Jan', revenue: 350000, burn: 260000 },
+      { label: 'Feb', revenue: 380000, burn: 270000 },
+      { label: 'Mar', revenue: 420000, burn: 290000 },
+      { label: 'Apr', revenue: 460000, burn: 310000 },
+      { label: 'May', revenue: 520000, burn: 330000 },
+      { label: 'Jun', revenue: 580000, burn: 360000 },
+      { label: 'Jul', revenue: 720000, burn: 480000 },
+      { label: 'Aug', revenue: 780000, burn: 520000 },
+      { label: 'Sep', revenue: 820000, burn: 540000 },
+      { label: 'Oct', revenue: 880000, burn: 560000 }
+    ];
+
+    const cashInBank = 4200000;
+    const teamSize = 24;
+
+    function formatCurrencyINR(value) {
+      return value.toLocaleString('en-IN');
+    }
+
+    // ===== update cards =====
+    function updateKpiCards() {
+      const latest = monthlyData[monthlyData.length - 1];
+      const prev   = monthlyData[monthlyData.length - 2];
+
+      const rv = latest.revenue;
+      const bn = latest.burn;
+      const growth = ((rv - prev.revenue) / prev.revenue) * 100;
+      const runway = cashInBank / bn;
+
+      document.querySelector('[data-metric="revenue"]').textContent = '₹' + formatCurrencyINR(rv);
+      document.querySelector('[data-metric="burn"]').textContent    = '₹' + formatCurrencyINR(bn);
+      document.querySelector('[data-metric="runway"]').textContent  = runway.toFixed(1) + ' months';
+      document.querySelector('[data-metric="growth"]').textContent  = growth.toFixed(1) + '%';
+      document.querySelector('[data-metric="team"]').textContent    = teamSize;
+    }
+
+    // ===== build chart =====
+    function buildChart() {
+      const svg = document.querySelector('.kpi-chart');
+      const width = 640;
+      const height = 260;
+      const pad = { top:20, right:24, bottom:40, left:48 };
+
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const iw = width - pad.left - pad.right;
+      const ih = height - pad.top - pad.bottom;
+
+      const maxVal = Math.max(...monthlyData.map(d => Math.max(d.revenue, d.burn)));
+      const stepX = iw / (monthlyData.length - 1);
+
+      const ns = 'http://www.w3.org/2000/svg';
+
+      const grid = 4;
+      for (let i=0;i<=grid;i++){
+        const y = pad.top + (ih / grid) * i;
+
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', pad.left);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', pad.left + iw);
+        line.setAttribute('y2', y);
+        line.setAttribute('class', i===grid ? 'axis' : 'grid-line');
+        svg.appendChild(line);
+
+        const t = document.createElementNS(ns, 'text');
+        const gv = maxVal * (1 - i/grid);
+        t.textContent = '₹' + (gv/1000).toFixed(0) + 'k';
+        t.setAttribute('x', pad.left - 6);
+        t.setAttribute('y', y + 4);
+        t.setAttribute('text-anchor','end');
+        t.setAttribute('class','axis-label');
+        svg.appendChild(t);
+      }
+
+      monthlyData.forEach((d,i)=>{
+        const x = pad.left + stepX*i;
+        const lbl = document.createElementNS(ns, 'text');
+        lbl.textContent = d.label;
+        lbl.setAttribute('x', x);
+        lbl.setAttribute('y', height - 14);
+        lbl.setAttribute('text-anchor','middle');
+        lbl.setAttribute('class','axis-label');
+        svg.appendChild(lbl);
+      });
+
+      function pts(key){
+        return monthlyData.map((d,i)=>{
+          const x = pad.left + stepX*i;
+          const ratio = d[key] / maxVal;
+          const y = pad.top + ih*(1-ratio);
+          return {x,y};
+        });
+      }
+
+      const revPts = pts('revenue');
+      const brnPts = pts('burn');
+
+      function toStr(arr){ return arr.map(p=>`${p.x},${p.y}`).join(' '); }
+
+      const revLine = document.createElementNS(ns,'polyline');
+      revLine.setAttribute('points', toStr(revPts));
+      revLine.setAttribute('class','kpi-line revenue');
+      svg.appendChild(revLine);
+
+      const brnLine = document.createElementNS(ns,'polyline');
+      brnLine.setAttribute('points', toStr(brnPts));
+      brnLine.setAttribute('class','kpi-line burn');
+      svg.appendChild(brnLine);
+
+      function addDots(arr,cls){
+        arr.forEach((p,i)=>{
+          const c = document.createElementNS(ns,'circle');
+          c.setAttribute('cx',p.x);
+          c.setAttribute('cy',p.y);
+          c.setAttribute('r',4);
+          c.setAttribute('class',`kpi-dot ${cls}-dot`);
+          c.style.animationDelay = (0.15 + i*0.05) + 's';
+          svg.appendChild(c);
+        });
+      }
+
+      addDots(revPts, 'revenue');
+      addDots(brnPts, 'burn');
+
+      requestAnimationFrame(()=>{
+        revLine.classList.add('animate-in');
+        brnLine.classList.add('animate-in');
+
+        svg.querySelectorAll('.kpi-dot').forEach(dot=>{
+          dot.classList.add('animate-in');
+        });
+      });
+    }
+
+    updateKpiCards();
+    buildChart();
+  </script>
+
+</body>
+</html>

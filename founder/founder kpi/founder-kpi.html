@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UIP — KPI Updates (Founder)</title>
+
+  <style>
+    :root {
+      --gold1: #fde68a;
+      --gold2: #facc15;
+      --gold3: #fbbf24;
+
+      --gray-50:  #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.06);
+      --shadow-card: 0 22px 46px rgba(0,0,0,0.08);
+
+      --radius-card: 22px;
+      --radius-input: 12px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffe2f3, #f2f4ff 40%, #ffffff);
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 34px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .menu-link {
+      display: block;
+      padding: 10px 16px;
+      margin: 6px 0;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #444;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .menu-link:hover {
+      background: #f5f5f5;
+      padding-left: 22px;
+    }
+
+    .menu-link.active {
+      background: linear-gradient(to bottom, var(--gold1), var(--gold2));
+      font-weight: 700;
+      color: #5b3a00;
+      box-shadow: 0 10px 20px rgba(250, 204, 21, 0.35);
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 260px;
+      padding: 50px 60px 80px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1f2937;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--gray-500);
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 24px 28px 30px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #f0f0f0;
+      margin-bottom: 32px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: var(--gray-700);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+
+    /* FORM */
+    .kpi-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 26px;
+    }
+
+    @media (max-width: 800px) {
+      .main { padding: 30px 20px 60px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    /* 🔥 LABELS NOW BOLD */
+    .field-label {
+      color: var(--gray-600);
+      font-weight: 600;
+    }
+
+    .field-label span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray-500);
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .input-shell {
+      border-radius: var(--radius-input);
+      border: 1px solid var(--gray-200);
+      background: #ffffff;
+      padding: 1px;
+      transition: border-color 0.18s ease,
+                  box-shadow 0.18s ease,
+                  background-color 0.18s ease;
+    }
+
+    .input-shell:hover { border-color: var(--gray-300); }
+
+    .input-shell:focus-within {
+      border-color: var(--gold2);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.18);
+      background-color: #fffdf5;
+    }
+
+    .input-field,
+    .textarea-field,
+    .file-field {
+      width: 100%;
+      border-radius: 10px;
+      border: none;
+      padding: 9px 11px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .textarea-field {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .file-field {
+      padding: 7px 8px;
+      font-size: 13px;
+    }
+
+    .input-field[readonly],
+    .input-field[disabled] {
+      background: #f9fafb;
+      color: var(--gray-600);
+      cursor: default;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    /* DIVIDER */
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+    }
+
+    .section-divider {
+      margin: 6px 0 8px;
+      height: 1px;
+      background: linear-gradient(to right, rgba(229,231,235,0.9), rgba(249,250,251,0));
+      border: none;
+    }
+
+    /* BUTTONS */
+    .form-footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .primary-btn {
+      border-radius: 999px;
+      padding: 10px 22px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(180deg, var(--gold1), var(--gold2), var(--gold3));
+      color: #3b2600;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 22px rgba(250,204,21,0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(250,204,21,0.48);
+    }
+
+    .success-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.12);
+      color: #065f46;
+      font-size: 13px;
+      border: 1px solid rgba(16,185,129,0.4);
+    }
+
+    .success-banner.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="founder-dashboard.html" class="menu-link">Dashboard</a>
+    <a href="founder-kpi.html" class="menu-link active">KPI Updates</a>
+    <a href="founder-documents.html" class="menu-link">Documents</a>
+    <a href="founder-communication.html" class="menu-link">Communication</a>
+    <a href="founder-profile.html" class="menu-link">Profile</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <h1 class="page-title">KPI Updates</h1>
+    <div class="breadcrumb">Founder · Monthly KPI submission</div>
+
+    <section class="card">
+      <div class="card-title">Submit Monthly KPIs</div>
+      <div class="card-subtitle">
+        Share your latest numbers and documents. Runway will be auto-calculated from Cash in Bank and Burn Rate.
+      </div>
+
+      <form class="kpi-form" id="kpi-form">
+
+        <div id="success-banner" class="success-banner">
+          <span>✅</span>
+          <span>KPI update submitted (dummy only, no backend connected).</span>
+        </div>
+
+        <!-- CORE METRICS -->
+        <div class="section-label">Core Metrics</div>
+        <hr class="section-divider" />
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="revenue">Revenue (₹)</label>
+            <div class="input-shell">
+              <input id="revenue" class="input-field" type="number" placeholder="e.g. 750000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="burn">Burn Rate (₹)</label>
+            <div class="input-shell">
+              <input id="burn" class="input-field" type="number" placeholder="e.g. 450000">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="cash">Cash in Bank (₹)</label>
+            <div class="input-shell">
+              <input id="cash" class="input-field" type="number" placeholder="e.g. 3800000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="runway">Runway (months) <span>Auto</span></label>
+            <div class="input-shell">
+              <input id="runway" class="input-field" type="text" readonly placeholder="Auto-calculated">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="growth">Growth % (MoM)</label>
+            <div class="input-shell">
+              <input id="growth" class="input-field" type="number" placeholder="e.g. 8.5">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="team-size">Team Size</label>
+            <div class="input-shell">
+              <input id="team-size" class="input-field" type="number" placeholder="e.g. 24">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="comments">Comments / Highlights</label>
+          <div class="input-shell">
+            <textarea id="comments" class="textarea-field" placeholder="Key wins, risks…"></textarea>
+          </div>
+        </div>
+
+        <!-- FILE UPLOADS -->
+        <div class="section-label">Supporting Documents</div>
+        <hr class="section-divider" />
+
+        <div class="form-row">
+          <div class="field">
+            <label class="field-label" for="pitch">Pitch Deck (PDF)</label>
+            <div class="input-shell">
+              <input id="pitch" class="file-field" type="file" accept="application/pdf">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="mis">MIS Report (PDF)</label>
+            <div class="input-shell">
+              <input id="mis" class="file-field" type="file" accept="application/pdf">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="monthly">Monthly Update (PDF)</label>
+          <div class="input-shell">
+            <input id="monthly" class="file-field" type="file" accept="application/pdf">
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-footer">
+          <div class="subtext">
+            This is a static prototype — data is not persisted.
+          </div>
+
+          <button type="submit" class="primary-btn">
+            <span>⬆️</span> Submit KPI Update
+          </button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const burnInput   = document.getElementById('burn');
+    const cashInput   = document.getElementById('cash');
+    const runwayInput = document.getElementById('runway');
+    const form        = document.getElementById('kpi-form');
+    const banner      = document.getElementById('success-banner');
+
+    function updateRunway() {
+      const burn = parseFloat(burnInput.value);
+      const cash = parseFloat(cashInput.value);
+
+      if (burn > 0 && cash > 0) {
+        const months = cash / burn;
+        runwayInput.value = months.toFixed(1) + ' months';
+      } else {
+        runwayInput.value = '';
+      }
+    }
+
+    burnInput.addEventListener('input', updateRunway);
+    cashInput.addEventListener('input', updateRunway);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      banner.classList.add('show');
+      banner.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
