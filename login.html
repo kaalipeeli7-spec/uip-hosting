@@ -253,20 +253,24 @@ passShell.classList.remove("input-success");
 
 const role = loginForm.dataset.activeRole;
 
+/* ✅ FIXED REDIRECTS FOR GITHUB PAGES */
 if (role === "Investor") {
-window.location.href = "dashboard.html";
-} else if (role === "Founder") {
-window.location.href = "founder-dashboard.html";
-} else if (role === "Artha Team") {
-window.location.href = "artha-dashboard.html";
+    window.location.href = "investor/dashboard/dashboard.html";
+} 
+else if (role === "Founder") {
+    window.location.href = "founder/founder dashboard/founder-dashboard.html";
+} 
+else if (role === "Artha Team") {
+    window.location.href = "artha/artha dashboard/artha-dashboard.html";
 }
+
 }, 200);
 }
 
 /* BUTTON CLICK */
 loginBtn.addEventListener("click", attemptLogin);
 
-/* 🔥 ENTER KEY TO LOGIN — ADDED NOW */
+/* PRESS ENTER TO LOGIN */
 document.addEventListener("keydown", (e) => {
 if (e.key === "Enter") {
 e.preventDefault();
